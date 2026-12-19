@@ -1,0 +1,26 @@
+[
+  {
+    "id":"flub",
+    "label":"Why two influenza B lineages recognize different receptors",
+    "role":"Co-first author",
+    "text":"Caroline K. Page and I shared first authorship on this study. We traced the difference in binding to a sugar attached to a viral surface protein.",
+    "related":"feature",
+    "more":"UGA research story"
+  },
+  {
+    "id":"h5",
+    "label":"H5N1 in U.S. birds and cattle",
+    "role":"First author",
+    "text":"I traced the history of a protein called hemagglutinin to ask how much of the variation seen in cattle was already present in birds.",
+    "related":"tree",
+    "more":"Interactive tree"
+  },
+  {
+    "id":"europe",
+    "label":"The spread of avian influenza across Europe",
+    "role":"Co-author",
+    "text":"Our team examined how wetlands, bird movements and the changing seasons shaped the spread of H5 viruses across Europe.",
+    "related":"citation",
+    "more":"Full citation"
+  }
+]
