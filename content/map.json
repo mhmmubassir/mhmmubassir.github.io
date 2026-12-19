@@ -1,0 +1,27 @@
+[
+  {
+    "id":"history", "title":"Evolution", "heading":"How far back does a change go?",
+    "text":"A family tree of viruses lets me ask whether a feature shared by samples from the same host appeared once, or whether it has a much longer history. My U.S. tree brings together 13,000 genomes sampled from December 2021 to March 2025.",
+    "links":[["tree","U.S. H5N1 on Nextstrain"],["h5","Our preprint"]]
+  },
+  {
+    "id":"protein", "title":"Structure", "heading":"Where does a difference show up?",
+    "text":"A change in a protein is easier to interpret when you can see where it sits. The H5 structure on the homepage is an example from the Protein Data Bank. Lin and colleagues reported it in Science in 2024.",
+    "links":[["index.html#structure","View the structure"],["https://www.rcsb.org/structure/9DIP","RCSB Protein Data Bank"]]
+  },
+  {
+    "id":"receptors", "title":"Receptors", "heading":"What can the virus recognize?",
+    "text":"The part of an influenza virus that first touches a cell has an intricate surface of its own. In our influenza B study, I worked with experimental virologists and glycobiologists to understand how a sugar on that surface affected what the virus recognized.",
+    "links":[["feature","UGA feature"],["flub","Journal of Virology"]]
+  },
+  {
+    "id":"habitat", "title":"Ecology", "heading":"Where do hosts meet?",
+    "text":"The movements of wild birds connect places separated by thousands of miles. In our work on European avian influenza, we studied the role of shared habitat in the movement of H5 between regions.",
+    "links":[["europe","Communications Biology"],["hotspots","Our North America preprint"]]
+  },
+  {
+    "id":"lab", "title":"Experiments", "heading":"How do predictions compare with measurements?",
+    "text":"At UGA, my collaborators and I compare predictions of receptor binding with laboratory observations. At St. Jude Children’s Research Hospital, Charles J. Russell and Richard Webby collaborate with us on protein stability.",
+    "links":[["index.html#h5","My doctoral research"],["lab","Bahl Lab"]]
+  }
+]

@@ -44,7 +44,7 @@
  }
  document.addEventListener('click',dismiss);
  document.addEventListener('focusin',dismiss);
- window.matchMedia('(max-width: 53rem)').addEventListener?.('change',() => toggleMenu(false));
+ window.matchMedia('(max-width: 62rem)').addEventListener?.('change',() => toggleMenu(false));
  const portrait=one('.portrait img');
  if(portrait) {
    const failed=()=>{
@@ -55,22 +55,83 @@
        return;
      }
      portrait.closest('figure').hidden=true;
-     one('.bio').classList.add('no-portrait');
+     one('.portrait-story').classList.add('no-portrait');
      if(one('.portrait-credit')) one('.portrait-credit').hidden=true;
    };
    portrait.addEventListener('error',failed);
    if(portrait.complete && !portrait.naturalWidth) failed();
  }
- // Preserve links shared before the redesign.
- if (document.body.classList.contains('page-index')) {
-   const old = {'publications':'publications.html','papers':'publications.html','research':'research.html','structure':'research.html#structure','evolution':'research.html#h5','vision':'research.html','methods':'research.html#background','earlier':'research.html#background','foundations':'research.html#background','practice':'research.html#background','talks':'#news','learning':'#teaching','ecosystem':'research.html','home':'#top','hero':'#top','cv':'MHM_Mubassir_CV.pdf'};
-   const follow = () => {
-     const key = location.hash.slice(1).toLowerCase();
-     if(Object.hasOwn(old,key)) location.replace(old[key]);
-   };
-   window.addEventListener('hashchange',follow);
-   follow();
+ // Old bookmarks still point to their corresponding section or story.
+ const home=document.body.classList.contains('page-index');
+ const old=home?{
+   papers:'publications.html',research:'#projects',vision:'#projects',methods:'research.html#methods',
+   earlier:'#antigens',foundations:'#antigens',practice:'#about',learning:'research.html#learning',
+   ecosystem:'research.html',home:'#top',hero:'#top','publication-list':'publications.html'
+ }:document.body.classList.contains('page-research')?{
+   h5:'index.html#h5',flub:'index.html#flub',europe:'index.html#europe',
+   structure:'index.html#structure',background:'index.html#antigens',foundations:'index.html#antigens'
+ }:{};
+ const controls=Array.from(document.querySelectorAll('[data-set]'));
+ function select(button,remember=false){
+   const id=button.getAttribute('aria-controls');
+   const key=button.dataset.set;
+   controls.filter(b=>b.dataset.set===key).forEach(b=>{
+     b.setAttribute('aria-pressed',String(b===button));
+     document.getElementById(b.getAttribute('aria-controls')).hidden=b!==button;
+   });
+   if(remember&&location.hash!=='#'+id){
+     try{history.replaceState(null,'','#'+id)}catch{}
+   }
  }
+ controls.forEach(b=>b.addEventListener('click',()=>select(b,true)));
+ const navigate=()=>{
+   const id=location.hash.slice(1);
+   if(Object.hasOwn(old,id)) {location.replace(old[id]); return}
+   const chosen=controls.find(b=>b.getAttribute('aria-controls')===id);
+   if(chosen){
+     select(chosen);
+     const area=chosen.closest('section');
+     if(area)area.scrollIntoView({block:'start'});
+   }
+ };
+ controls.filter(b=>b.getAttribute('aria-pressed')==='true').forEach(b=>select(b));
+ window.addEventListener('hashchange',navigate);
+ const info=one('button.help');
+ if(info){
+    const detail=one('#tree-description');
+    const explain=state=>{detail.hidden=!state;info.setAttribute('aria-expanded',String(state))};
+    explain(false);
+    info.addEventListener('click',()=>explain(detail.hidden));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')explain(false)});
+    document.addEventListener('click',e=>{if(!info.contains(e.target)&&!detail.contains(e.target))explain(false)});
+ }
+ const stories=Array.from(document.querySelectorAll('.bulletins p'));
+ if(stories.length){
+   let current=0;
+   const show=()=>stories.forEach((p,i)=>p.hidden=i!==current);
+   document.querySelectorAll('[data-news]').forEach(b=>b.addEventListener('click',()=>{
+      current=(current+Number(b.dataset.news)+stories.length)%stories.length;
+      show();
+   }));
+   show();
+ }
+ const box=one('#lightbox');
+ if(box&&typeof box.showModal==='function'){
+   const photo=box.querySelector('img'), note=box.querySelector('p');
+   document.querySelectorAll('[data-enlarge]').forEach(link=>link.addEventListener('click',e=>{
+     if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+     e.preventDefault();
+     photo.src=link.href;
+     photo.alt=link.querySelector('img').alt;
+     note.textContent=link.closest('figure').querySelector('figcaption').textContent;
+     box.showModal();
+     document.body.classList.add('viewing');
+   }));
+   box.querySelector('button').addEventListener('click',()=>box.close());
+   box.addEventListener('click',e=>{if(e.target===box)box.close()});
+   box.addEventListener('close',()=>document.body.classList.remove('viewing'));
+ }
+
  const input = one('#query');
  if(input){
    const buttons=[...document.querySelectorAll('[data-filter]')];
@@ -109,4 +170,5 @@
    reveal();
  }
  root.classList.add('js');
+ navigate();
 })();
